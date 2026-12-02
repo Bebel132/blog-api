@@ -4,12 +4,14 @@ import { createObserveModule } from '@nestjs/observe';
 import { PostsModule } from './posts/posts.module.js';
 import { SectionsModule } from './sections/section.module.js';
 import { TextsModule } from './texts/text.module.js';
+import { AuthModule } from './auth/auth.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
 @Module({
   imports: [
     DatabaseModule,
+    AuthModule,
     PostsModule,
     SectionsModule,
     TextsModule,

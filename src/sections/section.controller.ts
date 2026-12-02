@@ -1,7 +1,9 @@
-import { Body, Controller, Delete, Get, Param, Post, Put } from "@nestjs/common";
+import { Body, Controller, Delete, Get, Param, Post, Put, UseGuards } from "@nestjs/common";
 import { SectionService } from "./section.service.js";
 import { CreateSectionDto } from "./dto/CreateSection.dto.js";
 import { EditSectionDto } from "./dto/EditSection.dto.js";
+import { JwtAuthGuard } from "../auth/jwt.guard.js";
+import { ApiBearerAuth } from "@nestjs/swagger";
 
 @Controller('sections')
 export class SectionController {
@@ -17,11 +19,15 @@ export class SectionController {
         return this.SectionService.getByPostId(id);
     }
 
+    @UseGuards(JwtAuthGuard)
+    @ApiBearerAuth()
     @Post()
     create(@Body() Section: CreateSectionDto) {
         this.SectionService.create(Section);
     }
 
+    @UseGuards(JwtAuthGuard)
+    @ApiBearerAuth()
     @Put('/:id')
     update(
         @Param('id') id: string, 
@@ -30,6 +36,8 @@ export class SectionController {
         this.SectionService.update(id, Section);
     }
 
+    @UseGuards(JwtAuthGuard)
+    @ApiBearerAuth()
     @Delete('/:id')
     delete(@Param('id') id: string) {
         this.SectionService.delete(id);

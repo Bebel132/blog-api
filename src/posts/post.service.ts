@@ -53,12 +53,14 @@ export class PostService {
                 postDto.sections?.push(sectionDto);
 
                 const texts = this.db.prepare('SELECT * FROM texts WHERE sectionId = ?').all(section.id) as Text[] | undefined;
+                
                 if (texts && texts.length > 0) {
                     sectionDto.texts = texts.map(text => {
                         return {
                             id: text.id,
                             sectionId: text.sectionId,
                             content: text.content,
+                            withImage: text.image === null ? false : true,
                             created_at: text.created_at
                         };
                     });
