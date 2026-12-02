@@ -1,6 +1,6 @@
 export interface Section {
-  id: string;
-  postId: string;
+  id: number;
+  postId: number;
   title: string;
   created_at: Date;
 }

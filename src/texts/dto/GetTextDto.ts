@@ -1,6 +1,6 @@
 export interface TextDto {
-    id: string;
-    sectionId: string;
+    id: number;
+    sectionId: number;
     content: string;
     withImage: boolean;
     created_at: string;

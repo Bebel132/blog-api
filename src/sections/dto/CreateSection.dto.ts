@@ -18,5 +18,5 @@ export class CreateSectionDto {
     @IsString()
     @IsNotEmpty()
     @MinLength(1, { message: 'Post ID must be at least 1 character long' })
-    postId: string;
+    postId: number;
 }

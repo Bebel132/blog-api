@@ -18,5 +18,5 @@ export class CreateTextDto {
     @IsString()
     @IsNotEmpty()
     @MinLength(1, { message: 'Section ID must be at least 1 character long' })
-    sectionId: string;
+    sectionId: number;
 }

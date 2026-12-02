@@ -19,14 +19,14 @@ export class PostController {
     }
 
     @Get('/:id')
-    getById(@Param('id') id: string) {
+    getById(@Param('id') id: number) {
         return this.postService.getById(id);
     }
 
     @UseGuards(JwtAuthGuard)
     @ApiBearerAuth()
     @Post('/:id/publish')
-    publish(@Param('id') id: string) {
+    publish(@Param('id') id: number) {
         this.postService.publish(id);
     }
 
@@ -41,7 +41,7 @@ export class PostController {
     @ApiBearerAuth()
     @Put('/:id')
     update(
-        @Param('id') id: string, 
+        @Param('id') id: number, 
         @Body() post: CreateEditPostDto
     ) {
         this.postService.update(id, post);
@@ -50,7 +50,7 @@ export class PostController {
     @UseGuards(JwtAuthGuard)
     @ApiBearerAuth()
     @Delete('/:id')
-    delete(@Param('id') id: string) {
+    delete(@Param('id') id: number) {
         this.postService.delete(id);
     }
 }

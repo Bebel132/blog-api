@@ -26,7 +26,7 @@ export class TextController {
     @ApiBearerAuth()
     @Put('/:id')
     update(
-        @Param('id') id: string, 
+        @Param('id') id: number, 
         @Body() Text: EditTextDto
     ) {
         this.TextService.update(id, Text);
@@ -35,7 +35,7 @@ export class TextController {
     @UseGuards(JwtAuthGuard)
     @ApiBearerAuth()
     @Delete('/:id')
-    delete(@Param('id') id: string) {
+    delete(@Param('id') id: number) {
         this.TextService.delete(id);
     }
 
@@ -54,7 +54,7 @@ export class TextController {
     })
     @Post('/:id/image')
     insertImage(
-        @Param('id') id: string,
+        @Param('id') id: number,
         @UploadedFile() file: { buffer: Buffer },
     ) {
         this.TextService.insertImage(id, file.buffer);
@@ -70,7 +70,7 @@ export class TextController {
             },
         },
     })
-    getImage(@Param('id') id: string) {
+    getImage(@Param('id') id: number) {
         const image = this.TextService.getImage(id);
         if (!image) {
             return null;

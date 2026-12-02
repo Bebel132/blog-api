@@ -36,12 +36,12 @@ export class TextService {
         );
     }
 
-    update(id: string, Text: EditTextDto): void {
+    update(id: number, Text: EditTextDto): void {
         const stmt = this.db.prepare('UPDATE Texts SET Content = ? WHERE id = ?');
         stmt.run(Text.content, id);
     }
 
-    delete(id: string): void {
+    delete(id: number): void {
         const stmt = this.db.prepare('DELETE FROM Texts WHERE id = ?');
         const info = stmt.run(id);
 
@@ -51,7 +51,7 @@ export class TextService {
         stmt.run(id);
     }
 
-    insertImage(id: string, image: Buffer): void {
+    insertImage(id: number, image: Buffer): void {
         const stmt = this.db.prepare('UPDATE Texts SET image = ? WHERE id = ?');
         const info = stmt.run(image, id);
 
@@ -61,7 +61,7 @@ export class TextService {
         stmt.run(image, id);
     }
 
-    getImage(id: string): Buffer | null {
+    getImage(id: number): Buffer | null {
         const stmt = this.db.prepare('SELECT image FROM Texts WHERE id = ?');
         const row = stmt.get(id) as { image: Buffer | null };
 

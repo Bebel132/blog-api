@@ -24,7 +24,7 @@ export class PostService {
         return stmt.all() as Post[];
     }
 
-    getById(id: string): PostDto | undefined {
+    getById(id: number): PostDto | undefined {
         const postDto = {} as PostDto;
         postDto.id = id;
 
@@ -70,7 +70,7 @@ export class PostService {
         return postDto;
     }
 
-    publish(id: string): void {
+    publish(id: number): void {
         const stmt = this.db.prepare('UPDATE posts SET is_draft = 0, published_at = ? WHERE id = ?');
         stmt.run(new Date().toISOString(), id);
     }
@@ -86,18 +86,17 @@ export class PostService {
         );
     }
 
-    update(id: string, post: CreateEditPostDto): void {
+    update(id: number, post: CreateEditPostDto): void {
         const stmt = this.db.prepare('UPDATE posts SET title = ? WHERE id = ?');
         stmt.run(post.title, id);
     }
 
-    delete(id: string): void {
+    delete(id: number): void {
         const stmt = this.db.prepare('DELETE FROM posts WHERE id = ?');
         const info = stmt.run(id);
 
         if (info.changes === 0) {
             throw new NotFoundException(`Post with id ${id} not found`);
         }
-        stmt.run(id);
     }
 }

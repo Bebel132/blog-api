@@ -16,7 +16,7 @@ export class SectionService {
         return stmt.all() as Section[];
     }
 
-    getByPostId(id: string): Section[] | undefined {
+    getBypostId(id: number): Section[] | undefined {
         const stmt = this.db.prepare('SELECT * FROM Sections WHERE postId = ?');
         return stmt.all(id) as Section[] | undefined;
     }
@@ -31,12 +31,12 @@ export class SectionService {
         );
     }
 
-    update(id: string, Section: EditSectionDto): void {
+    update(id: number, Section: EditSectionDto): void {
         const stmt = this.db.prepare('UPDATE Sections SET title = ? WHERE id = ?');
         stmt.run(Section.title, id);
     }
 
-    delete(id: string): void {
+    delete(id: number): void {
         const stmt = this.db.prepare('DELETE FROM Sections WHERE id = ?');
         const info = stmt.run(id);
 

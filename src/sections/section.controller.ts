@@ -15,8 +15,8 @@ export class SectionController {
     }
 
     @Get('/:id')
-    getByPostId(@Param('id') id: string) {
-        return this.SectionService.getByPostId(id);
+    getBypostId(@Param('id') id: number) {
+        return this.SectionService.getBypostId(id);
     }
 
     @UseGuards(JwtAuthGuard)
@@ -30,7 +30,7 @@ export class SectionController {
     @ApiBearerAuth()
     @Put('/:id')
     update(
-        @Param('id') id: string, 
+        @Param('id') id: number, 
         @Body() Section: EditSectionDto
     ) {
         this.SectionService.update(id, Section);
@@ -39,7 +39,7 @@ export class SectionController {
     @UseGuards(JwtAuthGuard)
     @ApiBearerAuth()
     @Delete('/:id')
-    delete(@Param('id') id: string) {
+    delete(@Param('id') id: number) {
         this.SectionService.delete(id);
     }
 }
