@@ -8,6 +8,8 @@ import { ApiBearerAuth } from "@nestjs/swagger";
 export class PostController {
     constructor(private readonly postService: PostService) {}
     
+    @UseGuards(JwtAuthGuard)
+    @ApiBearerAuth()
     @Get()
     listAll() {
         return this.postService.listAll();
