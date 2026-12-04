@@ -1,0 +1,33 @@
+import { ApiProperty } from "@nestjs/swagger";
+
+export class GetTextDataDto {
+    @ApiProperty({
+        description: "The id of the text",
+        example: "1"
+    })
+    id: string;
+
+    @ApiProperty({
+        description: "The id of the section",
+        example: "1"
+    })
+    sectionId: number;
+    
+    @ApiProperty({
+        description: "The content of the text",
+        example: "This is the content of the text."
+    })
+    content: string;
+    
+    @ApiProperty({
+        description: "The image of the text",
+        example: null
+    })
+    image: Buffer | null;
+    
+    @ApiProperty({
+        description: "The creation date of the text",
+        example: "2023-01-01T00:00:00.000Z"
+    })
+    created_at: string;
+}

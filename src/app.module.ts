@@ -1,16 +1,16 @@
 import { Module } from '@nestjs/common';
-import { DatabaseModule } from './database/database.module.js';
 import { createObserveModule } from '@nestjs/observe';
-import { PostsModule } from './posts/posts.module.js';
-import { SectionsModule } from './sections/section.module.js';
-import { TextsModule } from './texts/text.module.js';
+import { PostsModule } from './posts/post.module.js';
 import { AuthModule } from './auth/auth.module.js';
+import { TextsModule } from './texts/text.module.js';
+import { SharedModule } from './shared/shared.module.js';
+import { SectionsModule } from './sections/section.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
 @Module({
   imports: [
-    DatabaseModule,
+    SharedModule,
     AuthModule,
     PostsModule,
     SectionsModule,

@@ -1,7 +1,7 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { DB_CONNECTION } from "../database/database.module.js";
 import betterSqlite3 from "better-sqlite3";
 import { User } from "./user.model.js";
+import { DB_CONNECTION } from "../shared/shared.module.js";
 
 @Injectable()
 export class UserService {

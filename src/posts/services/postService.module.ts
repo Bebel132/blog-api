@@ -1,0 +1,27 @@
+import { Module } from "@nestjs/common";
+import { DatabaseModule } from "../../shared/database/database.module.js";
+import { PostController } from "../controller/post.controller.js";
+import { GetPostService } from "./getPost/service/getPost.service.js";
+import { GetPostRepository } from "./getPost/repository/getPost.repository.js";
+import { PostPostService } from "./postText/service/postPost.service.js";
+import { PostPostRepository } from "./postText/repository/postPost.repository.js";
+import { PutPostService } from "./putText/service/putPost.service.js";
+import { PutPostRepository } from "./putText/repository/putPost.repository.js";
+import { DeletePostRepository } from "./deleteText/repository/deletePost.repository.js";
+import { DeletePostService } from "./deleteText/service/deletePost.service.js";
+
+@Module({
+    imports: [DatabaseModule],
+    controllers: [PostController],
+    providers: [
+        GetPostService, 
+        GetPostRepository, 
+        PostPostService, 
+        PostPostRepository, 
+        PutPostService, 
+        PutPostRepository,
+        DeletePostRepository,
+        DeletePostService
+    ],
+})
+export class PostServiceModule {}

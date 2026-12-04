@@ -1,12 +1,9 @@
 import { Module } from "@nestjs/common";
-import { DatabaseModule } from "../database/database.module.js";
-import { SectionController } from "./section.controller.js";
-import { SectionService } from "./section.service.js";
+import { SectionServiceModule } from "./services/sectionService.module.js";
 
 @Module({
-    imports: [DatabaseModule],
-    controllers: [SectionController],
-    providers: [SectionService],
+    imports: [SectionServiceModule],
+    exports: [SectionServiceModule]
 })
 
 export class SectionsModule {}
