@@ -6,11 +6,11 @@ import { FileInterceptor } from "@nestjs/platform-express";
 import { ApiBearerAuth, ApiBody, ApiConsumes, ApiOkResponse, ApiParam, ApiProduces } from "@nestjs/swagger";
 import { GetPostService } from "../services/getPost/service/getPost.service.js";
 import { GetPostOutputDto } from "../services/getPost/dto/getPostOutput.dto.js";
-import { PostPostService } from "../services/postText/service/postPost.service.js";
-import { PutPostService } from "../services/putText/service/putPost.service.js";
+import { PostPostService } from "../services/postPost/service/postPost.service.js";
+import { PutPostService } from "../services/putPost/service/putPost.service.js";
 import { DeletePostService } from "../services/deleteText/service/deletePost.service.js";
-import { PostPostInputDto } from "../services/postText/dto/postPostInput.dto.js";
-import { PutPostInputDto } from "../services/putText/dto/putPostInput.dto.js";
+import { PostPostInputDto } from "../services/postPost/dto/postPostInput.dto.js";
+import { PutPostInputDto } from "../services/putPost/dto/putPostInput.dto.js";
 import { GetPostByIdOutputDto } from "../services/getPostById/dto/getPostByIdOutput.js";
 import { GetPostByIdService } from "../services/getPostById/service/getPostById.service.js";
 
