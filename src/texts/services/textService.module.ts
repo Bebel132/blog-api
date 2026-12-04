@@ -9,6 +9,12 @@ import { PutTextService } from "./putText/service/putText.service.js";
 import { PutTextRepository } from "./putText/repository/putText.repository.js";
 import { DeleteTextRepository } from "./deleteText/repository/deleteText.repository.js";
 import { DeleteTextService } from "./deleteText/service/deleteText.service.js";
+import { GetImageService } from "./getImage/service/getImage.service.js";
+import { GetImageRepository } from "./getImage/repository/getImage.repository.js";
+import { PostImageService } from "./postImage/service/postImage.service.js";
+import { PostImageRepository } from "./postImage/repository/postImage.repository.js";
+import { DeleteImageService } from "./deleteImage/service/deleteImage.service.js";
+import { DeleteImageRepository } from "./deleteImage/repository/deleteImage.repository.js";
 
 @Module({
     imports: [DatabaseModule],
@@ -21,7 +27,13 @@ import { DeleteTextService } from "./deleteText/service/deleteText.service.js";
         PutTextService, 
         PutTextRepository,
         DeleteTextRepository,
-        DeleteTextService
+        DeleteTextService,
+        GetImageService,
+        GetImageRepository,
+        PostImageService,
+        PostImageRepository,
+        DeleteImageService,
+        DeleteImageRepository
     ],
 })
 export class TextServiceModule {}

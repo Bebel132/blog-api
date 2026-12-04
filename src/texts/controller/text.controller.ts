@@ -11,6 +11,9 @@ import { PutTextInputDto } from "../services/putText/dto/putTextInput.dto.js";
 import { PutTextService } from "../services/putText/service/putText.service.js";
 import { DeleteTextService } from "../services/deleteText/service/deleteText.service.js";
 import { GetTextOutputDto } from "../services/getText/dto/getTextOutput.dto.js";
+import { GetImageService } from "../services/getImage/service/getImage.service.js";
+import { PostImageService } from "../services/postImage/service/postImage.service.js";
+import { DeleteImageService } from "../services/deleteImage/service/deleteImage.service.js";
 // import { JwtAuthGuard } from "../auth/jwt.guard.js";
 
 @Controller('texts')
@@ -19,7 +22,10 @@ export class TextController {
         private readonly getTextService: GetTextService,
         private readonly postTextService: PostTextService,
         private readonly putTextService: PutTextService,
-        private readonly deleteTextService: DeleteTextService
+        private readonly deleteTextService: DeleteTextService,
+        private readonly getImageService: GetImageService,
+        private readonly postImageService: PostImageService,
+        private readonly deleteImageService: DeleteImageService
     ) {}
 
     @Get()
@@ -47,69 +53,48 @@ export class TextController {
         return await this.deleteTextService.execute(id);
     }
 
-    // @UseGuards(JwtAuthGuard)
-    // @ApiBearerAuth()
-    // @Post()
-    // create(@Body() Text: CreateTextDto) {
-    //     this.TextService.create(Text);
-    // }
+    @Get('/:id/image')
+    @ApiProduces("image/jpeg")
+    @ApiOkResponse({
+        description: 'Imagem do texto',
+        content: {
+            'image/jpeg': {
+            schema: { type: 'string', format: 'binary' },
+            },
+        },
+    })
+    async getImage(@Param('id', ParseIntPipe) id: number) : Promise<StreamableFile | null> {
+        const image = await this.getImageService.execute(id);
+        if (!image) {
+            return null;
+        }
+        return new StreamableFile(image, {
+            type: 'image/jpeg',
+            disposition: 'inline',
+        });
+    }
 
-    // @UseGuards(JwtAuthGuard)
-    // @ApiBearerAuth()
-    // @Put('/:id')
-    // update(
-    //     @Param('id') id: number, 
-    //     @Body() Text: EditTextDto
-    // ) {
-    //     this.TextService.update(id, Text);
-    // }
+    @Post('/:id/image')
+    @UseInterceptors(FileInterceptor('image'))
+    @ApiConsumes('multipart/form-data')
+    @ApiBody({
+        schema: {
+            type: 'object',
+            properties: {
+            image: { type: 'string', format: 'binary' },
+            },
+            required: ['image'],
+        },
+    })
+    async insertImage(
+        @Param('id', ParseIntPipe) id: number,
+        @UploadedFile() file: { buffer: Buffer },
+    ) : Promise<void> {
+        await this.postImageService.execute(id, file.buffer);
+    }
 
-    // @UseGuards(JwtAuthGuard)
-    // @ApiBearerAuth()
-    // @Delete('/:id')
-    // delete(@Param('id') id: number) {
-    //     this.TextService.delete(id);
-    // }
-
-    // @UseGuards(JwtAuthGuard)
-    // @ApiBearerAuth()
-    // @UseInterceptors(FileInterceptor('image'))
-    // @ApiConsumes('multipart/form-data')
-    // @ApiBody({
-    //     schema: {
-    //         type: 'object',
-    //         properties: {
-    //         image: { type: 'string', format: 'binary' },
-    //         },
-    //         required: ['image'],
-    //     },
-    // })
-    // @Post('/:id/image')
-    // insertImage(
-    //     @Param('id') id: number,
-    //     @UploadedFile() file: { buffer: Buffer },
-    // ) {
-    //     this.TextService.insertImage(id, file.buffer);
-    // }
-
-    // @Get('/:id/image')
-    // @ApiProduces("image/jpeg")
-    // @ApiOkResponse({
-    //     description: 'Imagem do texto',
-    //     content: {
-    //         'image/jpeg': {
-    //         schema: { type: 'string', format: 'binary' },
-    //         },
-    //     },
-    // })
-    // getImage(@Param('id') id: number) {
-    //     const image = this.TextService.getImage(id);
-    //     if (!image) {
-    //         return null;
-    //     }
-    //     return new StreamableFile(image, {
-    //         type: 'image/jpeg',
-    //         disposition: 'inline',
-    //     });
-    // }
+    @Delete('/:id/image')
+    async deleteImage(@Param('id', ParseIntPipe) id: number) : Promise<void> {
+        await this.deleteImageService.execute(id);
+    }
 }
