@@ -7,8 +7,14 @@ import { GetPostDataDto } from "../dto/getPostData.dto.js";
 export class GetPostRepository {
     constructor(@Inject(DB_CONNECTION) private readonly db: betterSqlite3.Database) { }
 
-    async getPosts() : Promise<GetPostDataDto[]> {
+    async getAllPosts() : Promise<GetPostDataDto[]> {
         const stmt = this.db.prepare('SELECT * FROM Posts');
+        const data = await stmt.all() as GetPostDataDto[];
+        return data;
+    }
+
+    async getPublishedPosts() : Promise<GetPostDataDto[]> {
+        const stmt = this.db.prepare('SELECT * FROM Posts WHERE published = 1');
         const data = await stmt.all() as GetPostDataDto[];
         return data;
     }

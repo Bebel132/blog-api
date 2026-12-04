@@ -5,7 +5,7 @@ export class GetPostOutputDto {
         description: "The id of the post",
         example: "1"
     })
-    id: string;
+    id: number;
     
     @ApiProperty({
         description: "The title of the post",

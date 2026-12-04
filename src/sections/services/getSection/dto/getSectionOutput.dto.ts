@@ -5,7 +5,7 @@ export class GetSectionOutputDto {
         description: "The id of the section",
         example: "1"
     })
-    id: string;
+    id: number;
 
     @ApiProperty({
         description: "The id of the post",

@@ -5,7 +5,7 @@ export class GetTextDataDto {
         description: "The id of the text",
         example: "1"
     })
-    id: string;
+    id: number;
 
     @ApiProperty({
         description: "The id of the section",

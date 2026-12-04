@@ -11,11 +11,14 @@ import { PutPostService } from "../services/putText/service/putPost.service.js";
 import { DeletePostService } from "../services/deleteText/service/deletePost.service.js";
 import { PostPostInputDto } from "../services/postText/dto/postPostInput.dto.js";
 import { PutPostInputDto } from "../services/putText/dto/putPostInput.dto.js";
+import { GetPostByIdOutputDto } from "../services/getPostById/dto/getPostByIdOutput.js";
+import { GetPostByIdService } from "../services/getPostById/service/getPostById.service.js";
 
 @Controller('posts')
 export class PostController {
     constructor(
         private readonly getPostService: GetPostService,
+        private readonly getPostByIdService: GetPostByIdService,
         private readonly postPostService: PostPostService,
         private readonly putPostService: PutPostService,
         private readonly deletePostService: DeletePostService
@@ -24,6 +27,12 @@ export class PostController {
     @Get()
     async listAll() : Promise<GetPostOutputDto[]> {
         return await this.getPostService.execute();
+    }
+
+    @Get('/:id')
+    @ApiParam({ name: 'id', type: Number, description: 'ID do posto' })
+    async getById(@Param('id', ParseIntPipe) id: number) : Promise<GetPostByIdOutputDto> {
+        return await this.getPostByIdService.execute(id);
     }
 
     @Post()

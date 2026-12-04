@@ -9,16 +9,20 @@ import { PutPostService } from "./putText/service/putPost.service.js";
 import { PutPostRepository } from "./putText/repository/putPost.repository.js";
 import { DeletePostRepository } from "./deleteText/repository/deletePost.repository.js";
 import { DeletePostService } from "./deleteText/service/deletePost.service.js";
+import { GetPostByIdRepository } from "./getPostById/repository/getPostById.repository.js";
+import { GetPostByIdService } from "./getPostById/service/getPostById.service.js";
 
 @Module({
     imports: [DatabaseModule],
     controllers: [PostController],
     providers: [
-        GetPostService, 
-        GetPostRepository, 
-        PostPostService, 
-        PostPostRepository, 
-        PutPostService, 
+        GetPostService,
+        GetPostRepository,
+        GetPostByIdService,
+        GetPostByIdRepository,
+        PostPostService,
+        PostPostRepository,
+        PutPostService,
         PutPostRepository,
         DeletePostRepository,
         DeletePostService

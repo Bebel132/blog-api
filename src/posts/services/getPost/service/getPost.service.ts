@@ -7,6 +7,6 @@ export class GetPostService {
     constructor(private readonly getPostRepository: GetPostRepository) {}
 
     async execute() : Promise<GetPostOutputDto[]> {
-        return await this.getPostRepository.getPosts();
+        return await this.getPostRepository.getAllPosts();
     }
 }

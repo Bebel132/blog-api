@@ -1,11 +1,12 @@
 import { ApiProperty } from "@nestjs/swagger";
+import { GetTextOutputDto } from "../../../../texts/services/getText/dto/getTextOutput.dto.js";
 
 export class GetSectionDataDto {
     @ApiProperty({
         description: "The id of the section",
         example: "1"
     })
-    id: string;
+    id: number;
 
     @ApiProperty({
         description: "The id of the post",
@@ -24,4 +25,8 @@ export class GetSectionDataDto {
         example: "2023-01-01T00:00:00.000Z"
     })
     created_at: string;
+}
+
+export class GetSectionWithTextsDataDto extends GetSectionDataDto {
+    texts: GetTextOutputDto[];
 }
