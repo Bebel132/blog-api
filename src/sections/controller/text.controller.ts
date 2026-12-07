@@ -1,5 +1,5 @@
-import { Body, Controller, Delete, Get, Param, ParseIntPipe, Post, Put } from "@nestjs/common";
-import { ApiParam } from "@nestjs/swagger";
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Post, Put, UseGuards } from "@nestjs/common";
+import { ApiBearerAuth, ApiParam } from "@nestjs/swagger";
 import { PostSectionInputDto } from "../services/postSection/dto/postSectionInput.dto.js";
 import { PostSectionService } from "../services/postSection/service/postSection.service.js";
 import { PutSectionInputDto } from "../services/putSection/dto/putSectionInput.dto.js";
@@ -7,7 +7,10 @@ import { PutSectionService } from "../services/putSection/service/putSection.ser
 import { GetSectionOutputDto } from "../services/getSection/dto/getSectionOutput.dto.js";
 import { GetSectionService } from "../services/getSection/service/getText.service.js";
 import { DeleteSectionService } from "../services/deleteSection/service/deleteText.service.js";
+import { JwtAuthGuard } from "../../auth/guards/jwt.guard.js";
 
+@UseGuards(JwtAuthGuard)
+@ApiBearerAuth()
 @Controller('sections')
 export class SectionController {
     constructor(

@@ -1,30 +1,32 @@
-import { Module } from '@nestjs/common';
-import { PasswordHasher } from '@nestjs/authentication';
-import { JwtModule } from '@nestjs/jwt';
-import { PassportModule } from '@nestjs/passport';
-import { AuthService } from './auth.service.js';
-import { AuthController } from './auth.controller.js';
-import { JwtStrategy } from './jwt.strategy.js';
-import { UserService } from './user.service.js';
+import { Module } from "@nestjs/common";
+import { DatabaseModule } from "../shared/database/database.module.js";
+import { AuthController } from "./controller/auth.controller.js";
+import { PostLoginService } from "./services/postLogin/service/postLogin.service.js";
+import { PostUserService } from "./services/postUser/service/postUser.service.js";
+import { GetUserRepository } from "./services/postLogin/repository/getUser.repository.js";
+import { PostUserRepository } from "./services/postUser/repository/postUser.repository.js";
+import { PasswordHasher } from "@nestjs/authentication";
+import { JwtModule, JwtService } from "@nestjs/jwt";
+import { PassportModule } from "@nestjs/passport";
+import { JwtStrategy } from "./strategy/jwt.strategy.js";
 
 @Module({
   imports: [
+    DatabaseModule,
     PassportModule,
     JwtModule.register({
-      secret: process.env.JWT_SECRET || '...',
-      signOptions: { expiresIn: '1h' },
+      secret: '...',
+      signOptions: { expiresIn: "1h" },
     }),
   ],
   controllers: [AuthController],
   providers: [
-    UserService,
-    AuthService,
-    JwtStrategy,
-    {
-      provide: PasswordHasher,
-      useFactory: () => new PasswordHasher(),
-    },
+    PostLoginService,
+    PostUserService,
+    GetUserRepository,
+    PostUserRepository,
+    PasswordHasher,
+    JwtStrategy
   ],
-  exports: [AuthService],
 })
 export class AuthModule {}

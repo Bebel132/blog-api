@@ -14,6 +14,7 @@ import { GetTextOutputDto } from "../services/getText/dto/getTextOutput.dto.js";
 import { GetImageService } from "../services/getImage/service/getImage.service.js";
 import { PostImageService } from "../services/postImage/service/postImage.service.js";
 import { DeleteImageService } from "../services/deleteImage/service/deleteImage.service.js";
+import { JwtAuthGuard } from "../../auth/guards/jwt.guard.js";
 // import { JwtAuthGuard } from "../auth/jwt.guard.js";
 
 @Controller('texts')
@@ -34,12 +35,16 @@ export class TextController {
     }
 
     @Post()
+    @UseGuards(JwtAuthGuard)
+    @ApiBearerAuth()
     async create(@Body() dto: PostTextInputDto) : Promise<{ id: number }> {
         const id = await this.postTextService.execute(dto);
         return { id };
     }
 
     @Put('/:id')
+    @UseGuards(JwtAuthGuard)
+    @ApiBearerAuth()
     async update(
         @Param('id', ParseIntPipe) id: number, 
         @Body() dto: PutTextInputDto
@@ -48,6 +53,8 @@ export class TextController {
     }
 
     @Delete('/:id')
+    @UseGuards(JwtAuthGuard)
+    @ApiBearerAuth()
     @ApiParam({ name: 'id', type: Number, description: 'ID do texto' })
     async delete(@Param('id', ParseIntPipe) id: number) : Promise<void> {
         return await this.deleteTextService.execute(id);
@@ -75,6 +82,8 @@ export class TextController {
     }
 
     @Post('/:id/image')
+    @UseGuards(JwtAuthGuard)
+    @ApiBearerAuth()
     @UseInterceptors(FileInterceptor('image'))
     @ApiConsumes('multipart/form-data')
     @ApiBody({
@@ -94,6 +103,8 @@ export class TextController {
     }
 
     @Delete('/:id/image')
+    @UseGuards(JwtAuthGuard)
+    @ApiBearerAuth()
     async deleteImage(@Param('id', ParseIntPipe) id: number) : Promise<void> {
         await this.deleteImageService.execute(id);
     }

@@ -13,6 +13,7 @@ import { PostPostInputDto } from "../services/postPost/dto/postPostInput.dto.js"
 import { PutPostInputDto } from "../services/putPost/dto/putPostInput.dto.js";
 import { GetPostByIdOutputDto } from "../services/getPostById/dto/getPostByIdOutput.js";
 import { GetPostByIdService } from "../services/getPostById/service/getPostById.service.js";
+import { JwtAuthGuard } from "../../auth/guards/jwt.guard.js";
 
 @Controller('posts')
 export class PostController {
@@ -30,11 +31,13 @@ export class PostController {
     }
 
     @Get('/:id')
-    @ApiParam({ name: 'id', type: Number, description: 'ID do posto' })
+    @ApiParam({ name: 'id', type: Number, description: 'ID do post' })
     async getById(@Param('id', ParseIntPipe) id: number) : Promise<GetPostByIdOutputDto> {
         return await this.getPostByIdService.execute(id);
     }
 
+    @UseGuards(JwtAuthGuard)
+    @ApiBearerAuth()
     @Post()
     async create(@Body() dto: PostPostInputDto) : Promise<{ id: number }> {
         console.log(dto)
@@ -42,6 +45,8 @@ export class PostController {
         return { id };
     }
 
+    @UseGuards(JwtAuthGuard)
+    @ApiBearerAuth()
     @Put('/:id')
     async update(
         @Param('id', ParseIntPipe) id: number, 
@@ -50,75 +55,11 @@ export class PostController {
         return await this.putPostService.execute(dto, id);
     }
 
+    @UseGuards(JwtAuthGuard)
+    @ApiBearerAuth()
     @Delete('/:id')
-    @ApiParam({ name: 'id', type: Number, description: 'ID do posto' })
+    @ApiParam({ name: 'id', type: Number, description: 'ID do post' })
     async delete(@Param('id', ParseIntPipe) id: number) : Promise<void> {
         return await this.deletePostService.execute(id);
     }
-
-    // @UseGuards(JwtAuthGuard)
-    // @ApiBearerAuth()
-    // @Post()
-    // create(@Body() Post: CreatePostDto) {
-    //     this.PostService.create(Post);
-    // }
-
-    // @UseGuards(JwtAuthGuard)
-    // @ApiBearerAuth()
-    // @Put('/:id')
-    // update(
-    //     @Param('id') id: number, 
-    //     @Body() Post: EditPostDto
-    // ) {
-    //     this.PostService.update(id, Post);
-    // }
-
-    // @UseGuards(JwtAuthGuard)
-    // @ApiBearerAuth()
-    // @Delete('/:id')
-    // delete(@Param('id') id: number) {
-    //     this.PostService.delete(id);
-    // }
-
-    // @UseGuards(JwtAuthGuard)
-    // @ApiBearerAuth()
-    // @UseInterceptors(FileInterceptor('image'))
-    // @ApiConsumes('multipart/form-data')
-    // @ApiBody({
-    //     schema: {
-    //         type: 'object',
-    //         properties: {
-    //         image: { type: 'string', format: 'binary' },
-    //         },
-    //         required: ['image'],
-    //     },
-    // })
-    // @Post('/:id/image')
-    // insertImage(
-    //     @Param('id') id: number,
-    //     @UploadedFile() file: { buffer: Buffer },
-    // ) {
-    //     this.PostService.insertImage(id, file.buffer);
-    // }
-
-    // @Get('/:id/image')
-    // @ApiProduces("image/jpeg")
-    // @ApiOkResponse({
-    //     description: 'Imagem do posto',
-    //     content: {
-    //         'image/jpeg': {
-    //         schema: { type: 'string', format: 'binary' },
-    //         },
-    //     },
-    // })
-    // getImage(@Param('id') id: number) {
-    //     const image = this.PostService.getImage(id);
-    //     if (!image) {
-    //         return null;
-    //     }
-    //     return new StreamableFile(image, {
-    //         type: 'image/jpeg',
-    //         disposition: 'inline',
-    //     });
-    // }
 }
