@@ -14,7 +14,7 @@ export class GetPostRepository {
     }
 
     async getPublishedPosts() : Promise<GetPostDataDto[]> {
-        const stmt = this.db.prepare('SELECT * FROM Posts WHERE published = 1');
+        const stmt = this.db.prepare('SELECT * FROM Posts WHERE is_draft = 0');
         const data = await stmt.all() as GetPostDataDto[];
         return data;
     }

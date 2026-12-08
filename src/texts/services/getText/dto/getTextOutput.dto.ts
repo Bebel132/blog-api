@@ -30,4 +30,16 @@ export class GetTextOutputDto {
         example: "2023-01-01T00:00:00.000Z"
     })
     created_at: string;
+
+    @ApiProperty({
+        description: "The width of the text's image",
+        example: 800
+    })
+    fileWidth?: number;
+
+    @ApiProperty({
+        description: "The height of the text's image",
+        example: 600
+    })
+    fileHeight?: number;
 }

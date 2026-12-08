@@ -9,4 +9,8 @@ export class GetPostService {
     async execute() : Promise<GetPostOutputDto[]> {
         return await this.getPostRepository.getAllPosts();
     }
+
+    async executePublished() : Promise<GetPostOutputDto[]> {
+        return await this.getPostRepository.getPublishedPosts();
+    }
 }

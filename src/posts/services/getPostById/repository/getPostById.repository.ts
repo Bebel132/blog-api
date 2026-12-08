@@ -37,7 +37,9 @@ export class GetPostByIdRepository {
                     sectionId: text.sectionId,
                     content: text.content,
                     withImage: text.image === null ? false : true,
-                    created_at: text.created_at
+                    created_at: text.created_at,
+                    fileWidth: text.fileWidth,
+                    fileHeight: text.fileHeight
                 };
             });
         });

@@ -30,6 +30,11 @@ export class PostController {
         return await this.getPostService.execute();
     }
 
+    @Get('/published')
+    async listPublished() : Promise<GetPostOutputDto[]> {
+        return await this.getPostService.executePublished();
+    }
+
     @Get('/:id')
     @ApiParam({ name: 'id', type: Number, description: 'ID do post' })
     async getById(@Param('id', ParseIntPipe) id: number) : Promise<GetPostByIdOutputDto> {

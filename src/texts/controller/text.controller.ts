@@ -15,6 +15,7 @@ import { GetImageService } from "../services/getImage/service/getImage.service.j
 import { PostImageService } from "../services/postImage/service/postImage.service.js";
 import { DeleteImageService } from "../services/deleteImage/service/deleteImage.service.js";
 import { JwtAuthGuard } from "../../auth/guards/jwt.guard.js";
+import { PostImageInputDto } from "../services/postImage/dto/postImageInput.dto.js";
 // import { JwtAuthGuard } from "../auth/jwt.guard.js";
 
 @Controller('texts')
@@ -98,8 +99,9 @@ export class TextController {
     async insertImage(
         @Param('id', ParseIntPipe) id: number,
         @UploadedFile() file: { buffer: Buffer },
+        @Body() dto: PostImageInputDto
     ) : Promise<void> {
-        await this.postImageService.execute(id, file.buffer);
+        await this.postImageService.execute(id, file.buffer, dto);
     }
 
     @Delete('/:id/image')
