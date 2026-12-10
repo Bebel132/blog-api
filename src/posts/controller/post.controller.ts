@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, ParseIntPipe, Post, Put, StreamableFile, UploadedFile, UseGuards, UseInterceptors } from "@nestjs/common";
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Post, Put, Query, StreamableFile, UploadedFile, UseGuards, UseInterceptors } from "@nestjs/common";
 // import { PostService } from "./post.service.js";
 // import { CreatePostDto } from "./dto/CreatePost.dto.js";
 // import { EditPostDto } from "./dto/EditPost.dto.js";
@@ -31,14 +31,20 @@ export class PostController {
     }
 
     @Get('/published')
-    async listPublished() : Promise<GetPostOutputDto[]> {
-        return await this.getPostService.executePublished();
+    async listPublished(@Query('page', ParseIntPipe) page: number) : Promise<GetPostOutputDto[]> {
+        return await this.getPostService.executePublished(page);
     }
 
     @Get('/:id')
     @ApiParam({ name: 'id', type: Number, description: 'ID do post' })
     async getById(@Param('id', ParseIntPipe) id: number) : Promise<GetPostByIdOutputDto> {
         return await this.getPostByIdService.execute(id);
+    }
+
+    @Get('/published/count')
+    async getCount() : Promise<{ count: number }> {
+        const count = await this.getPostService.getCount();
+        return { count };
     }
 
     @UseGuards(JwtAuthGuard)

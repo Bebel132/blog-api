@@ -10,7 +10,11 @@ export class GetPostService {
         return await this.getPostRepository.getAllPosts();
     }
 
-    async executePublished() : Promise<GetPostOutputDto[]> {
-        return await this.getPostRepository.getPublishedPosts();
+    async executePublished(page: number) : Promise<GetPostOutputDto[]> {
+        return await this.getPostRepository.getPublishedPosts(page);
+    }
+
+    async getCount() : Promise<number> {
+        return await this.getPostRepository.getCount();
     }
 }
