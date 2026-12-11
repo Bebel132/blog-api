@@ -14,6 +14,7 @@ import { PutPostInputDto } from "../services/putPost/dto/putPostInput.dto.js";
 import { GetPostByIdOutputDto } from "../services/getPostById/dto/getPostByIdOutput.js";
 import { GetPostByIdService } from "../services/getPostById/service/getPostById.service.js";
 import { JwtAuthGuard } from "../../auth/guards/jwt.guard.js";
+import { PublishPostService } from "../services/publishPost/service/publishPost.service.js";
 
 @Controller('posts')
 export class PostController {
@@ -22,7 +23,8 @@ export class PostController {
         private readonly getPostByIdService: GetPostByIdService,
         private readonly postPostService: PostPostService,
         private readonly putPostService: PutPostService,
-        private readonly deletePostService: DeletePostService
+        private readonly deletePostService: DeletePostService,
+        private readonly publishPostService: PublishPostService
     ) {}
 
     @Get()
@@ -72,5 +74,12 @@ export class PostController {
     @ApiParam({ name: 'id', type: Number, description: 'ID do post' })
     async delete(@Param('id', ParseIntPipe) id: number) : Promise<void> {
         return await this.deletePostService.execute(id);
+    }
+
+    @UseGuards(JwtAuthGuard)
+    @ApiBearerAuth()
+    @Post('/publish/:id')
+    async publish(@Param('id', ParseIntPipe) id: number) : Promise<void> {
+        return await this.publishPostService.execute(id);
     }
 }

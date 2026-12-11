@@ -11,6 +11,8 @@ import { DeletePostRepository } from "./deleteText/repository/deletePost.reposit
 import { DeletePostService } from "./deleteText/service/deletePost.service.js";
 import { GetPostByIdRepository } from "./getPostById/repository/getPostById.repository.js";
 import { GetPostByIdService } from "./getPostById/service/getPostById.service.js";
+import { PublishPostService } from "./publishPost/service/publishPost.service.js";
+import { PublishPostRepository } from "./publishPost/repository/publishPost.repository.js";
 
 @Module({
     imports: [DatabaseModule],
@@ -25,7 +27,9 @@ import { GetPostByIdService } from "./getPostById/service/getPostById.service.js
         PutPostService,
         PutPostRepository,
         DeletePostRepository,
-        DeletePostService
+        DeletePostService,
+        PublishPostService,
+        PublishPostRepository
     ],
 })
 export class PostServiceModule {}
