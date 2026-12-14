@@ -1,14 +1,13 @@
 import { Inject, Injectable } from "@nestjs/common";
 import { DB_CONNECTION } from "../../../../shared/shared.module.js";
-import betterSqlite3 from "better-sqlite3";
+import { SQLiteWrapper } from "../../../../shared/database/sqlite-wrapper.js";
 import { PostUserInputDto } from "../dto/postUserInput.dto.js";
 
 @Injectable()
 export class PostUserRepository {
-    constructor(@Inject(DB_CONNECTION) private readonly db: betterSqlite3.Database) { }
+    constructor(@Inject(DB_CONNECTION) private readonly db: SQLiteWrapper) { }
 
     async createUser(dto: PostUserInputDto): Promise<void> {
-        const stmt = this.db.prepare('INSERT INTO users (email, passwordHash) VALUES (?, ?)');
-        await stmt.run(dto.email, dto.password);
+        await this.db.run('INSERT INTO users (email, passwordHash) VALUES (?, ?)', [dto.email, dto.password]);
     }
 }

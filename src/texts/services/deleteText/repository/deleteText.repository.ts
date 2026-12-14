@@ -1,17 +1,12 @@
 import { Inject, Injectable, NotFoundException } from "@nestjs/common";
 import { DatabaseModule, DB_CONNECTION } from "../../../../shared/database/database.module.js";
-import betterSqlite3 from "better-sqlite3";
+import { SQLiteWrapper } from "../../../../shared/database/sqlite-wrapper.js";
 
 @Injectable()
 export class DeleteTextRepository {
-    constructor(@Inject(DB_CONNECTION) private readonly db: betterSqlite3.Database) { }
+    constructor(@Inject(DB_CONNECTION) private readonly db: SQLiteWrapper) { }
 
     async deleteText(id: number): Promise<void> {
-        const stmt = this.db.prepare('DELETE FROM Texts WHERE id = ?');
-        const info = stmt.run(id);
-
-        if (info.changes === 0) {
-            throw new NotFoundException(`Text with id ${id} not found`);
-        }
+        await this.db.run('DELETE FROM Texts WHERE id = ?', [id]);
     }
 }

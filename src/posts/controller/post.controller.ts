@@ -8,7 +8,7 @@ import { GetPostService } from "../services/getPost/service/getPost.service.js";
 import { GetPostOutputDto } from "../services/getPost/dto/getPostOutput.dto.js";
 import { PostPostService } from "../services/postPost/service/postPost.service.js";
 import { PutPostService } from "../services/putPost/service/putPost.service.js";
-import { DeletePostService } from "../services/deleteText/service/deletePost.service.js";
+import { DeletePostService } from "../services/deletePost/service/deletePost.service.js";
 import { PostPostInputDto } from "../services/postPost/dto/postPostInput.dto.js";
 import { PutPostInputDto } from "../services/putPost/dto/putPostInput.dto.js";
 import { GetPostByIdOutputDto } from "../services/getPostById/dto/getPostByIdOutput.js";
@@ -52,10 +52,9 @@ export class PostController {
     @UseGuards(JwtAuthGuard)
     @ApiBearerAuth()
     @Post()
-    async create(@Body() dto: PostPostInputDto) : Promise<{ id: number }> {
+    async create(@Body() dto: PostPostInputDto) : Promise<void> {
         console.log(dto)
         const id = await this.postPostService.execute(dto);
-        return { id };
     }
 
     @UseGuards(JwtAuthGuard)

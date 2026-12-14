@@ -6,7 +6,7 @@ import { PostSectionInputDto } from "../dto/postSectionInput.dto.js";
 export class PostSectionService {
     constructor(private readonly postSectionRepository: PostSectionRepository) {}
 
-    async execute(dto: PostSectionInputDto): Promise<number> {
+    async execute(dto: PostSectionInputDto): Promise<void> {
         return await this.postSectionRepository.insertSection(dto);
     }
 }

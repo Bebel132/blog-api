@@ -6,7 +6,7 @@ import { PostTextRepository } from "../repository/postText.repository.js";
 export class PostTextService {
     constructor(private readonly postTextRepository: PostTextRepository) {}
 
-    async execute(dto: PostTextInputDto): Promise<number> {
-        return await this.postTextRepository.insertText(dto);
+    async execute(dto: PostTextInputDto): Promise<void> {
+        await this.postTextRepository.insertText(dto);
     }
 }

@@ -1,14 +1,13 @@
 import { Inject, Injectable } from "@nestjs/common";
 import { DatabaseModule, DB_CONNECTION } from "../../../../shared/database/database.module.js";
-import betterSqlite3 from "better-sqlite3";
+import { SQLiteWrapper } from "../../../../shared/database/sqlite-wrapper.js";
 
 @Injectable()
 export class GetImageRepository {
-    constructor(@Inject(DB_CONNECTION) private readonly db: betterSqlite3.Database) { }
+    constructor(@Inject(DB_CONNECTION) private readonly db: SQLiteWrapper) { }
     
     async getImage(id: number): Promise<Buffer | null> {
-        const smtp = await this.db.prepare('SELECT image FROM texts WHERE id = ?');
-        const row = smtp.get(id) as { image: Buffer } | null;
+        const row = await this.db.get('SELECT image FROM texts WHERE id = ?', [id]);
 
         return row ? row.image : null;
     }

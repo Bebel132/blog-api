@@ -1,6 +1,7 @@
 import { Module, Global } from '@nestjs/common';
-import Database from 'better-sqlite3';
+import sqlite3 from 'sqlite3';
 import { join } from 'path';
+import { SQLiteWrapper } from './sqlite-wrapper.js';
 
 export const DB_CONNECTION = 'DB_CONNECTION';
 
@@ -11,13 +12,12 @@ export const DB_CONNECTION = 'DB_CONNECTION';
             provide: DB_CONNECTION,
             useFactory: () => {
                 const dbPath = join('src/shared/database/', 'blog.db');
-                const db = new Database(dbPath);
-                db.pragma('foreign_keys = ON');
-                return db;
+                const db = new sqlite3.Database(dbPath);
+                db.run('PRAGMA foreign_keys = ON');
+                return new SQLiteWrapper(db);
             }
         }
     ],
     exports: [DB_CONNECTION],
 })
-
 export class DatabaseModule {}

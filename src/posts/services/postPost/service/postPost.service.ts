@@ -6,7 +6,7 @@ import { PostPostInputDto } from "../dto/postPostInput.dto.js";
 export class PostPostService {
     constructor(private readonly postPostRepository: PostPostRepository) {}
 
-    async execute(dto: PostPostInputDto): Promise<number> {
+    async execute(dto: PostPostInputDto): Promise<void> {
         return await this.postPostRepository.insertPost(dto);
     }
 }

@@ -26,9 +26,8 @@ export class SectionController {
     }
 
     @Post()
-    async create(@Body() dto: PostSectionInputDto) : Promise<{ id: number }> {
-        const id = await this.postSectionService.execute(dto);
-        return { id };
+    async create(@Body() dto: PostSectionInputDto) : Promise<void> {
+        await this.postSectionService.execute(dto);
     }
 
     @Put('/:id')

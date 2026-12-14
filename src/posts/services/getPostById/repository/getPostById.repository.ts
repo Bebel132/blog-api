@@ -1,6 +1,6 @@
 import { Inject, Injectable } from "@nestjs/common";
 import { DatabaseModule, DB_CONNECTION } from "../../../../shared/database/database.module.js";
-import betterSqlite3 from "better-sqlite3";
+import { SQLiteWrapper } from "../../../../shared/database/sqlite-wrapper.js";
 import { GetPostByIdOutputDto } from "../dto/getPostByIdOutput.js";
 import { GetPostDataDto } from "../../getPost/dto/getPostData.dto.js";
 import { GetSectionWithTextsDataDto } from "../../../../sections/services/getSection/dto/getSectionData.dto.js";
@@ -8,10 +8,10 @@ import { GetTextDataDto } from "../../../../texts/services/getText/dto/getTextDa
 
 @Injectable()
 export class GetPostByIdRepository {
-    constructor(@Inject(DB_CONNECTION) private readonly db: betterSqlite3.Database) { }
+    constructor(@Inject(DB_CONNECTION) private readonly db: SQLiteWrapper) { }
 
     async getPostById(id: number) : Promise<GetPostByIdOutputDto> {
-        const post = this.db.prepare('SELECT * FROM Posts WHERE id = ?').get(id) as GetPostDataDto;
+        const post = await this.db.get<GetPostDataDto>('SELECT * FROM Posts WHERE id = ?', [id]);
         if (!post) {
             throw new Error(`Post with id ${id} not found`);
         }
@@ -24,15 +24,17 @@ export class GetPostByIdRepository {
         obj.is_draft = post.is_draft;
         obj.sections = [];
 
-        const sections = this.db.prepare('SELECT * FROM Sections WHERE postId = ?').all(id) as GetSectionWithTextsDataDto[];
+        const sections = await this.db.all<GetSectionWithTextsDataDto>('SELECT * FROM Sections WHERE postId = ?', [id]);
         
-        sections.forEach(section => {
+        // como o forEach não espera o await, precisamos usar um for...of para garantir que os textos sejam carregados antes de retornar o objeto
+        for (const section of sections) {
             obj.sections.push(section);
             
             section.texts = [];
-            const texts = this.db.prepare('SELECT * FROM Texts WHERE sectionId = ?').all(section.id) as GetTextDataDto[];
-            section.texts = texts.map(text => {
-                return {
+            const texts = await this.db.all<GetTextDataDto>('SELECT * FROM Texts WHERE sectionId = ?', [section.id]);
+
+            for (const text of texts) {
+                section.texts.push({
                     id: text.id,
                     sectionId: text.sectionId,
                     content: text.content,
@@ -40,9 +42,9 @@ export class GetPostByIdRepository {
                     created_at: text.created_at,
                     fileWidth: text.fileWidth,
                     fileHeight: text.fileHeight
-                };
-            });
-        });
+                });
+            };
+        };
 
         return obj;
     }

@@ -1,25 +1,14 @@
 import { Inject, Injectable } from "@nestjs/common";
 import { DatabaseModule, DB_CONNECTION } from "../../../../shared/database/database.module.js";
-import betterSqlite3 from "better-sqlite3";
+import { SQLiteWrapper } from "../../../../shared/database/sqlite-wrapper.js";
 import { PutTextInputDto } from "../dto/putTextInput.dto.js";
 import { PutTextOutputDto } from "../dto/putTextOutput.dto.js";
 
 @Injectable()
 export class PutTextRepository {
-    constructor(@Inject(DB_CONNECTION) private readonly db: betterSqlite3.Database) { }
+    constructor(@Inject(DB_CONNECTION) private readonly db: SQLiteWrapper) { }
 
-    async updateText(dto: PutTextInputDto, id: number): Promise<PutTextOutputDto> {
-        const stmt = this.db.prepare('UPDATE Texts SET Content = ? WHERE id = ?');
-        
-        const info = await stmt.run(dto.content, id);
-
-        if (info.changes === 0) {
-            throw new Error(`Text with id ${id} not found`);
-        }
-
-        return {
-            id: id,
-            content: dto.content
-        };
+    async updateText(dto: PutTextInputDto, id: number): Promise<void> {
+        await this.db.run('UPDATE Texts SET Content = ? WHERE id = ?', [dto.content, id]);
     }
 }

@@ -1,17 +1,12 @@
 import { Inject, Injectable, NotFoundException } from "@nestjs/common";
 import { DatabaseModule, DB_CONNECTION } from "../../../../shared/database/database.module.js";
-import betterSqlite3 from "better-sqlite3";
+import { SQLiteWrapper } from "../../../../shared/database/sqlite-wrapper.js";
 
 @Injectable()
 export class DeleteSectionRepository {
-    constructor(@Inject(DB_CONNECTION) private readonly db: betterSqlite3.Database) { }
+    constructor(@Inject(DB_CONNECTION) private readonly db: SQLiteWrapper) { }
 
     async deleteSection(id: number): Promise<void> {
-        const stmt = this.db.prepare('DELETE FROM Sections WHERE id = ?');
-        const info = stmt.run(id);
-
-        if (info.changes === 0) {
-            throw new NotFoundException(`Section with id ${id} not found`);
-        }
+        await this.db.run('DELETE FROM Sections WHERE id = ?', [id]);
     }
 }

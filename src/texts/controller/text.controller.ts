@@ -38,9 +38,8 @@ export class TextController {
     @Post()
     @UseGuards(JwtAuthGuard)
     @ApiBearerAuth()
-    async create(@Body() dto: PostTextInputDto) : Promise<{ id: number }> {
-        const id = await this.postTextService.execute(dto);
-        return { id };
+    async create(@Body() dto: PostTextInputDto) : Promise<void> {
+        await this.postTextService.execute(dto);
     }
 
     @Put('/:id')
