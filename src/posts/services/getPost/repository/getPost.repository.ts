@@ -16,7 +16,11 @@ export class GetPostRepository {
     }
 
     async getCount() : Promise<number> {
-        const data = await this.db.get('SELECT COUNT(*) as count FROM Posts WHERE is_draft = 0');
+        const data = await this.db.get<{ count: number }>('SELECT COUNT(*) as count FROM Posts WHERE is_draft = 0');
+
+        if (!data) {
+            throw new Error('Failed to count published posts');
+        }
 
         return data.count;
     }

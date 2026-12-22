@@ -1,42 +1,24 @@
-// src/shared/database/sqlite-wrapper.ts
-import { Database } from 'sqlite3';
+import type { DatabaseSync, SQLInputValue } from 'node:sqlite';
 
 export class SQLiteWrapper {
-    constructor(private db: Database) {}
+    constructor(private db: DatabaseSync) {}
 
-    run(sql: string, params: any[] = []): Promise<void> {
-        return new Promise((resolve, reject) => {
-            this.db.run(sql, params, function(err) {
-                if (err) reject(err);
-                else resolve();
-            });
-        });
+    async run(sql: string, params: SQLInputValue[] = []): Promise<void> {
+        this.db.prepare(sql).run(...params);
     }
 
-    get<T = any>(sql: string, params: any[] = []): Promise<T | undefined> {
-        return new Promise((resolve, reject) => {
-            this.db.get(sql, params, (err, row) => {
-                if (err) reject(err);
-                else resolve(row as T);
-            });
-        });
+    async get<T = unknown>(
+        sql: string,
+        params: SQLInputValue[] = [],
+    ): Promise<T | undefined> {
+        return this.db.prepare(sql).get(...params) as T | undefined;
     }
 
-    all<T = any>(sql: string, params: any[] = []): Promise<T[]> {
-        return new Promise((resolve, reject) => {
-            this.db.all(sql, params, (err, rows) => {
-                if (err) reject(err);
-                else resolve(rows as T[]);
-            });
-        });
+    async all<T = unknown>(sql: string, params: SQLInputValue[] = []): Promise<T[]> {
+        return this.db.prepare(sql).all(...params) as T[];
     }
 
-    exec(sql: string): Promise<void> {
-        return new Promise((resolve, reject) => {
-            this.db.exec(sql, (err) => {
-                if (err) reject(err);
-                else resolve();
-            });
-        });
+    async exec(sql: string): Promise<void> {
+        this.db.exec(sql);
     }
 }

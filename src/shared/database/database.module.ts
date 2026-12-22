@@ -1,5 +1,5 @@
 import { Module, Global } from '@nestjs/common';
-import sqlite3 from 'sqlite3';
+import { DatabaseSync } from 'node:sqlite';
 import { join } from 'path';
 import { SQLiteWrapper } from './sqlite-wrapper.js';
 
@@ -12,8 +12,8 @@ export const DB_CONNECTION = 'DB_CONNECTION';
             provide: DB_CONNECTION,
             useFactory: () => {
                 const dbPath = join('src/shared/database/', 'blog.db');
-                const db = new sqlite3.Database(dbPath);
-                db.run('PRAGMA foreign_keys = ON');
+                const db = new DatabaseSync(dbPath);
+                db.exec('PRAGMA foreign_keys = ON');
                 return new SQLiteWrapper(db);
             }
         }
